@@ -7,7 +7,7 @@ saldo = []
 rekening = []
 
 while True:
-    print(" ==== menu ==== ")
+    print("\n ==== menu ==== ")
     print("1. Buat Rekening")
     print("2. Cek Saldo")
     print("3. Setor Tunai")
@@ -26,18 +26,30 @@ while True:
             print("Nama tidak boleh kosong!")
 
         nomor = int(input("Masukkan nomor Rekening : "))
-        Uang = int(input("Masukkan saldo awal : "))
+        if nomor in rekening :
+            print("Nomor Rekening Sudah Digunakan")
+        else :
+            ("Selamat Rekening Anda Berhasil Dibuat")
 
-        nasabah.append(nama)
-        rekening.append(nomor)
-        saldo.append(Uang)
+        uang = int(input("Masukkan saldo awal : "))
+        if uang < 0 :
+            print("Maaf Jumlah Saldo Yang Anda Masukkan Tidak boleh Kurang Dari 0")
+        else :
+            nasabah.append(nama)
+            rekening.append(nomor)
+            saldo.append(uang)
 
     elif pilihan == 2 :
-        print("==== Cek Saldo ====")
-        print("Saldo Tersedia : Rp. ",saldo)
+        print("\n==== Cek Saldo ====")
+        nomor = int(input("Masukkan nomor Rekening : "))
+        index = rekening.index(nomor)
+        if nomor in rekening :
+            print("Nama Nasabah : ",nasabah[index])
+            print("Nomor Rekening : ",rekening[index])
+            print("Saldo Tersedia : Rp. ",saldo[index])
     
     elif pilihan == 3 :
-        print("==== Setor Tunai ====")
+        print("\n==== Setor Tunai ====")
         jumlah = int(input("Masukkan Jumlah Yang Ingin Dimasukkan : Rp. "))
         if jumlah <= 0 :
             print("Maaf Jumlah Setor Tunai Harus Lebih Dari 0!")
@@ -46,7 +58,7 @@ while True:
             print("Setor tunai berhasil")
 
     elif pilihan == 4 :
-        print("==== Tarik Tunai ====")
+        print("\n==== Tarik Tunai ====")
         jumlah = int(input("Masukkan Jumlah Uang Yang Ingin Diambil : Rp. "))
         if jumlah <= 0 :
             print("Maaf Jumlah penarikan Tidak Boleh Kurang Dari 0!")
@@ -57,6 +69,6 @@ while True:
             print("Sisa Saldo Anda : Rp. ",saldo)
 
     elif pilihan == 5 :
-        print("Terima Kasih")
+        print("\n====Terima Kasih====")
         break
-print("==== Sampai Jumpa Lagi ====")
+print("\n==== Sampai Jumpa Lagi ====")
