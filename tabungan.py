@@ -26,7 +26,7 @@ while True:
             print("Nama tidak boleh kosong!")
 
         nomor = int(input("Masukkan nomor Rekening : "))
-        Uang = input("Masukkan saldo awal : ")
+        Uang = int(input("Masukkan saldo awal : "))
 
         nasabah.append(nama)
         rekening.append(nomor)
