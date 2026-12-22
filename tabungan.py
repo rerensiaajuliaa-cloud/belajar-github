@@ -68,14 +68,17 @@ while True:
 
     elif pilihan == 4 :
         print("\n==== Tarik Tunai ====")
-        jumlah = int(input("Masukkan Jumlah Uang Yang Ingin Diambil : Rp. "))
-        if jumlah <= 0 :
-            print("Maaf Jumlah penarikan Tidak Boleh Kurang Dari 0!")
-        elif jumlah > saldo(index) :
-            print("Maaf Saldo Anda Tidak Mencukupi")
-        else :
-            saldo[index] -= jumlah
-            print("Sisa Saldo Anda : Rp. ",saldo)
+        nomor = int(input("Masukkan nomor Rekening : ").strip())
+        if nomor in rekening :
+            index = rekening.index(nomor)
+            jumlah = int(input("Masukkan Jumlah Uang Yang Ingin Diambil : Rp. "))
+            if jumlah <= 0 :
+                print("Maaf Jumlah penarikan Tidak Boleh Kurang Dari 0!")
+            elif jumlah > saldo[index] :
+                print("Maaf Saldo Anda Tidak Mencukupi")
+            else :
+                saldo[index] -= jumlah
+                print("Sisa Saldo Anda : Rp. ",saldo[index])
 
     elif pilihan == 5 :
         print("\n====Terima Kasih====")
