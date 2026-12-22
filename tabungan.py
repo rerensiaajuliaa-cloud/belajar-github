@@ -79,6 +79,17 @@ while True:
             else :
                 saldo[index] -= jumlah
                 print("Sisa Saldo Anda : Rp. ",saldo[index])
+        print("\n==== Cek Riwayat Transaksi ====")
+        if len(nasabah) == 0:
+            print("Belum ada rekening terdaftar. Silakan buat rekening dulu (Menu 1).")
+            continue
+        
+        nomor = input("Masukkan nomor rekening: ").strip()
+        if nomor in rekening:
+            index = rekening.index(nomor)
+        else:
+            print("Nomor rekening tidak ditemukan!")
+        
 
     elif pilihan == 5 :
         print("\n====Terima Kasih====")
