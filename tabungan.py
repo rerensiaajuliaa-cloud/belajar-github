@@ -12,6 +12,7 @@ def catat_transaksi(idx, jenis, nominal, tanda="+"):
     catatan = f"{jenis:<16} {nominal_str:>14} Saldo: Rp {saldo[idx]:,}"
     riwayat[idx].append(catatan)
 
+
 def tampilkan_riwayat(idx):
     print(f"Mutasi Rekening : {nasabah[idx]} ({rekening[idx]})")
     print(f"Saldo Saat Ini  : Rp {saldo[idx]:,}")
