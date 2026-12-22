@@ -6,13 +6,11 @@ nasabah = []
 saldo = []
 rekening = []
 riwayat = []
-sandi = []
 
 def catat_transaksi(idx, jenis, nominal, tanda="+"):
     nominal_str = f"{tanda}Rp {nominal:,}" if nominal > 0 else "Rp 0"
     catatan = f"{jenis:<16} {nominal_str:>14} Saldo: Rp {saldo[idx]:,}"
     riwayat[idx].append(catatan)
-
 
 def tampilkan_riwayat(idx):
     print(f"Mutasi Rekening : {nasabah[idx]} ({rekening[idx]})")
@@ -52,17 +50,10 @@ while True:
                 print("Saldo Awal Tidak boleh Kurang Dari 0!")
             else :
                 print("\nSelamat Rekening Anda Berhasil Dibuat")
-
-        passwoard = int(input("Masukkan passwoard: "))
-        if passwoard in sandi :
-                print("Passwoard sudah digunkanan")
-        else :
-            print("Selamat Passwoard Anda Berhasil Dibuat")
-            sandi.append(passwoard)
-            nasabah.append(nama)
-            rekening.append(nomor)
-            saldo.append(uang)
-            riwayat.append([])
+                nasabah.append(nama)
+                rekening.append(nomor)
+                saldo.append(uang)
+                riwayat.append([])
 
     elif pilihan == 2 :
         print("\n==== Cek Saldo ====")
