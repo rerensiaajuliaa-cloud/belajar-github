@@ -5,6 +5,21 @@ print("===========================")
 nasabah = []
 saldo = []
 rekening = []
+riwayat = []
+
+def catat_transaksi(idx, jenis, nominal, tanda="+"):
+    nominal_str = f"{tanda}Rp {nominal:,}" if nominal > 0 else "Rp 0"
+    catatan = f"{jenis:<16} {nominal_str:>14} Saldo: Rp {saldo[idx]:,}"
+    riwayat[idx].append(catatan)
+
+def tampilkan_riwayat(idx):
+    print(f"Mutasi Rekening : {nasabah[idx]} ({rekening[idx]})")
+    print(f"Saldo Saat Ini  : Rp {saldo[idx]:,}")
+    if len(riwayat[idx]) == 0:
+        print("Belum ada riwayat transaksi.")
+    else:
+        for no, item in enumerate(riwayat[idx], start=1):
+            print(f"{no}. {item}")
 
 while True:
     print("\n ==== menu ==== ")
@@ -12,9 +27,10 @@ while True:
     print("2. Cek Saldo")
     print("3. Setor Tunai")
     print("4. Tarik Tunai")
-    print("5. Kembali")
+    print("5. Cek Riwayat Transaksi")
+    print("6. Kembali")
 
-    pilihan = int(input("Masukkan Menu Yang Dipilih 1-4 : "))
+    pilihan = int(input("Masukkan Menu Yang Dipilih 1-6 : "))
 
     if pilihan == 1 :
         print("\n==== Buat Rekening ====")
@@ -37,6 +53,7 @@ while True:
                 nasabah.append(nama)
                 rekening.append(nomor)
                 saldo.append(uang)
+                riwayat.append([])
 
     elif pilihan == 2 :
         print("\n==== Cek Saldo ====")
@@ -59,10 +76,8 @@ while True:
                 print("Maaf Jumlah Setor Tunai Harus Lebih Dari 0!")
             else :
                 saldo[index] += jumlah
+                catat_transaksi(index, "Setor Tunai", jumlah, "+")
                 print("Setor tunai berhasil")
-                print("Nama Nasabah : ",nasabah[index])
-                print("Nomor Rekening : ",rekening[index])
-                print("Saldo Tersedia : Rp. ",saldo[index])
         else :
             print("Maaf Nomor Rekening Tidak Valid")
 
@@ -73,25 +88,28 @@ while True:
             index = rekening.index(nomor)
             jumlah = int(input("Masukkan Jumlah Uang Yang Ingin Diambil : Rp. "))
             if jumlah <= 0 :
-                print("Maaf Jumlah penarikan Tidak Boleh Kurang Dari 0!")
+                print("Maaf Jumlah penarikan Tidak Boleh 0!")
             elif jumlah > saldo[index] :
                 print("Maaf Saldo Anda Tidak Mencukupi")
             else :
                 saldo[index] -= jumlah
+                catat_transaksi(index, "Tarik Tunai", jumlah, "-")
                 print("Sisa Saldo Anda : Rp. ",saldo[index])
+
+    elif pilihan == 5 :            
         print("\n==== Cek Riwayat Transaksi ====")
         if len(nasabah) == 0:
             print("Belum ada rekening terdaftar. Silakan buat rekening dulu (Menu 1).")
             continue
         
-        nomor = input("Masukkan nomor rekening: ").strip()
+        nomor = int(input("Masukkan nomor rekening: ").strip())
         if nomor in rekening:
             index = rekening.index(nomor)
+            tampilkan_riwayat(index)
         else:
             print("Nomor rekening tidak ditemukan!")
         
-
-    elif pilihan == 5 :
+    elif pilihan == 6 :
         print("\n====Terima Kasih====")
         break
 print("\n==== Sampai Jumpa Lagi ====")
