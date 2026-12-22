@@ -29,43 +29,52 @@ while True:
         if nomor in rekening :
             print("Nomor Rekening Sudah Digunakan")
         else :
-            ("Selamat Rekening Anda Berhasil Dibuat")
-
-        uang = int(input("Masukkan saldo awal : "))
-        if uang < 0 :
-            print("Maaf Jumlah Saldo Yang Anda Masukkan Tidak boleh Kurang Dari 0")
-        else :
-            nasabah.append(nama)
-            rekening.append(nomor)
-            saldo.append(uang)
+            uang = int(input("Masukkan saldo awal : "))
+            if uang < 0 :
+                print("Saldo Awal Tidak boleh Kurang Dari 0!")
+            else :
+                print("\nSelamat Rekening Anda Berhasil Dibuat")
+                nasabah.append(nama)
+                rekening.append(nomor)
+                saldo.append(uang)
 
     elif pilihan == 2 :
         print("\n==== Cek Saldo ====")
-        nomor = int(input("Masukkan nomor Rekening : "))
-        index = rekening.index(nomor)
+        nomor = int(input("Masukkan nomor Rekening : ").strip())
         if nomor in rekening :
+            index = rekening.index(nomor)
             print("Nama Nasabah : ",nasabah[index])
             print("Nomor Rekening : ",rekening[index])
             print("Saldo Tersedia : Rp. ",saldo[index])
+        else :
+            print("Nomor Rekening tidak valid!")
     
     elif pilihan == 3 :
         print("\n==== Setor Tunai ====")
-        jumlah = int(input("Masukkan Jumlah Yang Ingin Dimasukkan : Rp. "))
-        if jumlah <= 0 :
-            print("Maaf Jumlah Setor Tunai Harus Lebih Dari 0!")
+        nomor = int(input("Masukkan nomor Rekening : ").strip())
+        if nomor in rekening :
+            index = rekening.index(nomor)
+            jumlah = int(input("Masukkan Jumlah Yang Ingin Dimasukkan : Rp. "))
+            if jumlah <= 0 :
+                print("Maaf Jumlah Setor Tunai Harus Lebih Dari 0!")
+            else :
+                saldo[index] += jumlah
+                print("Setor tunai berhasil")
+                print("Nama Nasabah : ",nasabah[index])
+                print("Nomor Rekening : ",rekening[index])
+                print("Saldo Tersedia : Rp. ",saldo[index])
         else :
-            saldo = saldo + jumlah
-            print("Setor tunai berhasil")
+            print("Maaf Nomor Rekening Tidak Valid")
 
     elif pilihan == 4 :
         print("\n==== Tarik Tunai ====")
         jumlah = int(input("Masukkan Jumlah Uang Yang Ingin Diambil : Rp. "))
         if jumlah <= 0 :
             print("Maaf Jumlah penarikan Tidak Boleh Kurang Dari 0!")
-        elif jumlah > saldo :
+        elif jumlah > saldo(index) :
             print("Maaf Saldo Anda Tidak Mencukupi")
         else :
-            saldo -= jumlah
+            saldo[index] -= jumlah
             print("Sisa Saldo Anda : Rp. ",saldo)
 
     elif pilihan == 5 :
