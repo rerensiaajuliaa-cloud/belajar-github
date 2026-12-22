@@ -50,10 +50,10 @@ while True:
                 print("Saldo Awal Tidak boleh Kurang Dari 0!")
             else :
                 print("\nSelamat Rekening Anda Berhasil Dibuat")
-            nasabah.append(nama)
-            rekening.append(nomor)
-            saldo.append(uang)
-            riwayat.append([])
+                nasabah.append(nama)
+                rekening.append(nomor)
+                saldo.append(uang)
+                riwayat.append([])
 
     elif pilihan == 2 :
         print("\n==== Cek Saldo ====")
